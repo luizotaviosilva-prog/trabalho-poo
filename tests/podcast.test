@@ -1,0 +1,21 @@
+<?php
+
+require_once "Midia.php";
+
+class Podcast extends Midia
+{
+    private $apresentador;
+
+    public function __construct($titulo, $duracao, $apresentador)
+    {
+        parent::__construct($titulo, $duracao);
+        $this->apresentador = $apresentador;
+    }
+
+    public function exibirDetalhes()
+    {
+        echo "Podcast: {$this->titulo}<br>";
+        echo "Apresentador: {$this->apresentador}<br>";
+        echo "Duração: {$this->duracao} segundos<br>";
+    }
+}
