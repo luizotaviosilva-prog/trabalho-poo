@@ -4,18 +4,55 @@ require_once "Midia.php";
 
 class Podcast extends Midia
 {
-    private $apresentador;
+    private string $apresentador;
+    private string $categoria;
+    private int $episodio;
 
-    public function __construct($titulo, $duracao, $apresentador)
-    {
+    public function __construct(
+        string $titulo,
+        int $duracao,
+        string $apresentador,
+        string $categoria,
+        int $episodio
+    ) {
         parent::__construct($titulo, $duracao);
+
         $this->apresentador = $apresentador;
+        $this->categoria = $categoria;
+        $this->episodio = $episodio;
     }
 
-    public function exibirDetalhes()
+    public function getApresentador(): string
     {
-        echo "Podcast: {$this->titulo}<br>";
-        echo "Apresentador: {$this->apresentador}<br>";
-        echo "Duração: {$this->duracao} segundos<br>";
+        return $this->apresentador;
+    }
+
+    public function getCategoria(): string
+    {
+        return $this->categoria;
+    }
+
+    public function getEpisodio(): int
+    {
+        return $this->episodio;
+    }
+
+    public function exibirDetalhes(): void
+    {
+        echo "
+        <div style='
+            background:#1e1e1e;
+            color:white;
+            padding:15px;
+            margin:10px 0;
+            border-radius:10px;
+        '>
+            <h3>🎙 {$this->titulo}</h3>
+            <p><strong>Apresentador:</strong> {$this->apresentador}</p>
+            <p><strong>Categoria:</strong> {$this->categoria}</p>
+            <p><strong>Episódio:</strong> #{$this->episodio}</p>
+            <p><strong>Duração:</strong> {$this->duracao} min</p>
+        </div>
+        ";
     }
 }
